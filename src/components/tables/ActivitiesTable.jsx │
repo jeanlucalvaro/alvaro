@@ -1,0 +1,74 @@
+function ActivitiesTable({ activities }) {
+            </th>
+
+            <th className="text-left">
+              Classe
+            </th>
+
+            <th className="text-left">
+              Date
+            </th>
+
+            <th className="text-left">
+              Heures
+            </th>
+
+            <th className="rounded-r-2xl text-left">
+              Statut
+            </th>
+
+          </tr>
+
+        </thead>
+
+        <tbody>
+
+          {activities.map((activity) => (
+
+            <tr
+              key={activity.id}
+              className="border-b hover:bg-slate-50 transition"
+            >
+
+              <td className="p-5 font-semibold text-slate-700">
+                {activity.cours}
+              </td>
+
+              <td>
+                {activity.classe}
+              </td>
+
+              <td>
+                {activity.date}
+              </td>
+
+              <td>
+                {activity.heures}
+              </td>
+
+              <td>
+
+                <span className={`px-4 py-2 rounded-full text-sm font-semibold ${
+                  activity.statut === 'Validé'
+                    ? 'bg-green-100 text-green-700'
+                    : 'bg-orange-100 text-orange-700'
+                }`}>
+                  {activity.statut}
+                </span>
+
+              </td>
+
+            </tr>
+
+          ))}
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+  )
+}
+
+export default ActivitiesTable
